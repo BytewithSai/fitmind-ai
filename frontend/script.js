@@ -3,7 +3,7 @@
 // ================================
 
 const SESSION_ID = 'session_' + Math.random().toString(36).substr(2, 9);
-const BACKEND_URL = 'http://localhost:3000';
+const BACKEND_URL = 'https://fitmind-ai-backend-ntj7.onrender.com';
 
 const messagesArea = document.getElementById('messagesArea');
 const userInput = document.getElementById('userInput');
