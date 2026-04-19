@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitMind AI — Your Personal Fitness Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== ENTIRE PAGE WRAPPER ===== -->
+  <div class="app-wrapper">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">💪</div>
+        <span class="logo-text">FitMind AI</span>
+      </div>
+
+      <div class="sidebar-tagline">
+        Your personal AI fitness trainer — available 24/7
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-topics">
+        <p class="sidebar-topics-title">I can help with:</p>
+        <ul>
+          <li><i class="fas fa-dumbbell"></i> Workout Plans</li>
+          <li><i class="fas fa-fire"></i> Fat Loss & Cardio</li>
+          <li><i class="fas fa-egg"></i> Nutrition & Diet</li>
+          <li><i class="fas fa-heart"></i> Recovery & Rest</li>
+          <li><i class="fas fa-chart-line"></i> Fitness Goals</li>
+          <li><i class="fas fa-apple-alt"></i> Supplements</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Quick prompt buttons -->
+      <div class="quick-prompts">
+        <p class="sidebar-topics-title">Try asking:</p>
+        <button class="quick-btn" onclick="sendQuickMessage('Give me a 7-day workout plan for beginners')">
+          7-day beginner plan
+        </button>
+        <button class="quick-btn" onclick="sendQuickMessage('What should I eat before a workout?')">
+          Pre-workout nutrition
+        </button>
+        <button class="quick-btn" onclick="sendQuickMessage('How do I build muscle fast?')">
+          Build muscle fast
+        </button>
+        <button class="quick-btn" onclick="sendQuickMessage('Best exercises for weight loss')">
+          Weight loss exercises
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CHAT AREA ===== -->
+    <div class="chat-container">
+
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="header-left">
+          <div class="header-avatar">💪</div>
+          <div class="header-info">
+            <h1>FitMind AI</h1>
+            <span class="status-dot"></span>
+            <span class="status-text">Online · Ready to train</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="clear-btn" onclick="clearChat()">
+            <i class="fas fa-trash"></i> Clear Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="messages-area" id="messagesArea">
+
+        <!-- Welcome Message -->
+        <div class="message bot-message">
+          <div class="message-avatar">💪</div>
+          <div class="message-content">
+            <div class="message-bubble">
+              <p>Hey! I'm <strong>FitMind AI</strong> — your personal fitness trainer. 🏋️</p>
+              <p>I can help you with workout plans, nutrition advice, fitness goals, and recovery tips.</p>
+              <p>What fitness goal are we working on today? 💪</p>
+            </div>
+            <div class="message-time">Just now</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Typing Indicator (hidden by default) -->
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="message-avatar">💪</div>
+        <div class="typing-bubble">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            placeholder="Ask me about workouts, nutrition, fitness goals..."
+            rows="1"
+            onkeydown="handleKeyDown(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <p class="input-hint">FitMind AI only answers fitness & workout questions</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
